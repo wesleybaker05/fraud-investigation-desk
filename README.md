@@ -2,10 +2,16 @@
 
 BNAN 420, Fall 2026, Project B
 
-Team: [add team names]  
-Demo video: [add link]  
-Live app: [add the gradio.live link if it's running]  
-Architecture diagram: [ARCHITECTURE.pdf](ARCHITECTURE.pdf) (same thing in text form in [ARCHITECTURE.md](ARCHITECTURE.md))
+Team: Stafford, Baker, Morris, Hatch
+
+## Project files
+
+- Demo video: https://youtu.be/CwzWGxlXkB0
+- Architecture diagram (1 page): [ARCHITECTURE.pdf](ARCHITECTURE.pdf), same thing in text form in [ARCHITECTURE.md](ARCHITECTURE.md)
+- Agent specs: [SPEC.md](SPEC.md)
+- Colab notebook: [Project_B_Fraud_Investigation_Desk.ipynb](Project_B_Fraud_Investigation_Desk.ipynb)
+- Source code: [app.py](app.py), [orchestrator.py](orchestrator.py), [contracts.py](contracts.py), [llm.py](llm.py), [setup_data.py](setup_data.py) and the [agents](agents) folder
+- Live app: run the Colab notebook (steps below) and the last cell prints a link. The link only works while the notebook is running.
 
 For Project A we analyzed the healthcare claims fraud data and built a model that predicts fraud. For Project B we wanted to turn that into something an investigator at an insurance company could actually use. You give it a batch of claims, a set of agents works through them, and you get back a ranked list of risky claims, a write-up for the worst ones, and a short summary for the manager. A person still makes the final decision on every claim. We built it with Claude Code like the assignment asked.
 
@@ -32,7 +38,7 @@ To keep it honest we split the data by date. Claims before July 2019 train the m
 
 ## Running it in Google Colab (easiest)
 
-1. Open `Project_B_Fraud_Investigation_Desk.ipynb` in Colab (File > Open notebook > GitHub, then paste this repo's link).
+1. Open [`Project_B_Fraud_Investigation_Desk.ipynb`](Project_B_Fraud_Investigation_Desk.ipynb) in Colab (File > Open notebook > GitHub, then paste this repo's link).
 2. Click the key icon on the left (Secrets), add a secret called `ANTHROPIC_API_KEY` with your Anthropic API key, and turn on Notebook access.
 3. Runtime > Run all. It takes a few minutes. The last cell prints a link to the app that ends in `gradio.live`.
 
@@ -55,15 +61,16 @@ Pick either the incoming claims queue (Jul-Dec 2019 claims the model never saw) 
 
 ## Files
 
-- `app.py`: the Gradio interface
-- `orchestrator.py`: runs the agents in order, checks handoffs, handles retries
-- `contracts.py`: the data formats agents hand to each other
-- `llm.py`: the code that calls Claude
-- `setup_data.py`: downloads the data, cleans it, trains the model
-- `agents/`: one file per agent
-- `ARCHITECTURE.pdf` / `ARCHITECTURE.md`: the one page architecture diagram
-- `SPEC.md`: what each agent takes in and hands off
-- `Project_B_Fraud_Investigation_Desk.ipynb`: the Colab notebook that builds and launches everything
+- [`app.py`](app.py): the Gradio interface
+- [`orchestrator.py`](orchestrator.py): runs the agents in order, checks handoffs, handles retries
+- [`contracts.py`](contracts.py): the data formats agents hand to each other
+- [`llm.py`](llm.py): the code that calls Claude
+- [`setup_data.py`](setup_data.py): downloads the data, cleans it, trains the model
+- [`agents/`](agents): one file per agent ([intake](agents/intake_agent.py), [risk model](agents/risk_model_agent.py), [pattern analyst](agents/pattern_analyst_agent.py), [case investigator](agents/case_investigator_agent.py), [QA reviewer](agents/qa_reviewer_agent.py), [briefing](agents/briefing_agent.py))
+- [`ARCHITECTURE.pdf`](ARCHITECTURE.pdf) / [`ARCHITECTURE.md`](ARCHITECTURE.md): the one page architecture diagram
+- [`requirements.txt`](requirements.txt): the Python packages it needs
+- [`SPEC.md`](SPEC.md): what each agent takes in and hands off
+- [`Project_B_Fraud_Investigation_Desk.ipynb`](Project_B_Fraud_Investigation_Desk.ipynb): the Colab notebook that builds and launches everything
 
 ## Notes
 
