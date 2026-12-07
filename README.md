@@ -61,8 +61,13 @@ The live app above needs no setup. To run a separate copy, you need your own Ant
 
 
 
-**Citation**
-Anthropic. (2026). Claude Code (Claude Opus 5.5) [AI coding assistant]. https://claude.com/claude-code
+## Notes
 
-Disclosure
-As the assignment required, this project was developed with Claude Code. It was used to help write and debug code and aid with deploying our application. 
+- The agents use the `claude-opus-5-5` model. A batch of 40 claims with 6 investigations makes about 15 to 20 Claude calls.
+- The API key is stored in Colab Secrets, `.env`, or the Hugging Face Space secrets and is never committed to this repository.
+
+## AI use
+
+As the assignment required, this project was developed with Claude Code. It was used to help write and debug code and to help deploy the application.
+
+Anthropic. (2026). *Claude Code* (Claude Opus 5.5) [AI coding assistant]. https://claude.com/claude-code
