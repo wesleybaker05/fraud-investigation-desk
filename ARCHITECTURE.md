@@ -1,7 +1,7 @@
 # Architecture: Fraud Investigation Desk
 
 ```mermaid
-flowchart LR
+flowchart TD
     U[/"Claims batch<br/>CSV, Excel or incoming queue"/] --> A1
     subgraph ORCH["orchestrator.py: holds the plan, validates every handoff, retries, handles failures"]
       A1["1 · Intake Agent<br/><i>Python rules</i>"] -->|IntakeReport| P{{fan-out}}
