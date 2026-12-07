@@ -59,7 +59,10 @@ The live app above needs no setup. To run a separate copy, you need your own Ant
 - [`Project_B_Fraud_Investigation_Desk.ipynb`](Project_B_Fraud_Investigation_Desk.ipynb): Colab notebook that builds and launches everything
 - [`requirements.txt`](requirements.txt): Python dependencies
 
-## Notes
 
-- The agents use the `claude-opus-5-5` model, which can be changed with the `CLAUDE_MODEL` environment variable. A batch of 40 claims with 6 investigations makes about 15 to 20 Claude calls.
-- The API key is kept in `.env`, Colab Secrets, or the Hugging Face Space secrets, and is never committed. `.env` is in `.gitignore`.
+
+**Citation**
+Anthropic. (2026). Claude Code (Claude Opus 5.5) [AI coding assistant]. https://claude.com/claude-code
+
+Disclosure
+As the assignment required, this project was developed with Claude Code. It was used to help write and debug code and aid with deploying our application. 
